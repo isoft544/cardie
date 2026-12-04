@@ -1048,7 +1048,7 @@ a { color: inherit; text-decoration: none; }
 .owned-bottom strong {font-size:15px;letter-spacing:0;}
 .owned-card-actions {display:flex;justify-content:space-between;align-items:center;padding-top:12px;}
 .secondary-button,.info-button,.danger-button,.decline-button {border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;}
-.info-button {width:38px;height:38px;padding:0;}
+.info-button {width:auto;min-height:38px;padding:9px 12px;}
 .card-info-panel {margin-top:12px;padding:14px;background:#f7f8f5;border-radius:13px;}
 .card-info-panel[hidden] {display:none;}
 .card-info-panel>div {display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:11px;}
@@ -1117,3 +1117,75 @@ a { color: inherit; text-decoration: none; }
  .cards-overview {padding:19px;}
  .cards-overview strong {font-size:23px;}
 }
+
+/* Card discovery, add-to-cart feedback and accessible detail dialogs */
+.product-type {display:block;color:var(--muted);font-size:11px;margin:6px 0 0;line-height:1.4;}
+.art-value {font-family:"Noto Sans",sans-serif;letter-spacing:-.4px;}
+.wallet-amount,.hero-card-value,.product-price,.summary-line strong,.line-total,.owned-bottom strong,.cards-overview strong {font-family:"Noto Sans",sans-serif;font-variant-numeric:tabular-nums;}
+.card-info-trigger {position:absolute;z-index:6;right:13px;top:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(255,255,255,.94);color:#26301d;display:grid;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.12);}
+.card-info-trigger svg {width:17px;height:17px;}
+.card-buy {min-width:112px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,transform .18s;}
+.card-buy:disabled {cursor:wait;opacity:.92;}
+.card-buy.is-done {background:#dff2bd;color:#315019;}
+.mini-spinner {width:14px;height:14px;border:2px solid rgba(30,40,20,.2);border-top-color:#26301d;border-radius:50%;display:inline-block;animation:mini-spin .65s linear infinite;}
+@keyframes mini-spin {to{transform:rotate(360deg)}}
+.quantity {gap:9px;}
+.quantity button {width:36px;height:36px;min-width:36px;min-height:36px;padding:0;flex:0 0 36px;display:grid;place-items:center;position:relative;color:#31372a;touch-action:manipulation;}
+.quantity button svg {width:15px;height:15px;}
+.quantity button:disabled {opacity:.7;}
+.quantity button .mini-spinner {width:14px;height:14px;}
+.quantity strong {min-width:22px;font-variant-numeric:tabular-nums;}
+.cart-layout {align-items:start;}
+.summary-card {position:sticky;top:96px;align-self:start;}
+.checkout {display:flex;align-items:center;justify-content:center;min-height:49px;text-align:center;font-size:13px;cursor:pointer;}
+.payment-methods {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;margin-top:15px;border-top:1px solid var(--line);}
+.payment-methods>span {font-size:10px;color:var(--muted);}
+.payment-brands {display:flex;align-items:center;gap:12px;}
+.visa-logo {font-family:Arial,sans-serif;font-size:19px;font-style:italic;font-weight:900;letter-spacing:-1.5px;color:#183b8f;}
+.mastercard-logo {position:relative;display:inline-flex;width:39px;height:25px;align-items:center;}
+.mastercard-logo i,.mastercard-logo b {position:absolute;width:23px;height:23px;border-radius:50%;display:block;}
+.mastercard-logo i {left:1px;background:#e63832;}
+.mastercard-logo b {right:1px;background:#f4a52d;mix-blend-mode:multiply;}
+.tendo-modal {position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:20px;}
+.tendo-modal.open {display:flex;}
+.modal-backdrop {position:absolute;inset:0;background:rgba(17,22,14,.58);backdrop-filter:blur(4px);}
+.modal-dialog {position:relative;z-index:1;width:min(480px,100%);max-height:min(82vh,760px);overflow:auto;background:#fff;border-radius:23px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.22);animation:modal-in .2s ease-out;}
+@keyframes modal-in {from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close {position:absolute;right:16px;top:16px;width:35px;height:35px;border:0;border-radius:11px;background:#f2f4ee;display:grid;place-items:center;color:#444b3a;}
+.modal-close svg {width:17px;height:17px;}
+.modal-kicker {font-size:10px;letter-spacing:1.1px;font-weight:800;color:#7c944c;margin-bottom:10px;}
+.modal-dialog h2 {font:800 23px Manrope,sans-serif;letter-spacing:-.7px;margin:0 42px 9px 0;color:var(--ink);}
+.modal-description {font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 20px;}
+.modal-value-row {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);}
+.modal-value-row strong {color:var(--ink);font:700 13px "Noto Sans",sans-serif;text-align:right;}
+.modal-value-row.modal-total {border:0;margin-top:4px;padding-top:16px;font-size:13px;color:var(--ink);font-weight:800;}
+.modal-value-row.modal-total strong {font-size:17px;}
+.modal-use {display:flex;align-items:flex-start;gap:12px;background:#f4f7ed;border-radius:14px;padding:14px;margin-top:15px;}
+.modal-use>svg {width:19px;height:19px;color:#6d873e;flex:none;}
+.modal-use div {display:grid;gap:4px;}
+.modal-use strong {font-size:12px;color:var(--ink);}
+.modal-use span {font-size:11px;line-height:1.5;color:var(--muted);}
+.modal-add {display:flex;align-items:center;justify-content:center;width:100%;margin-top:17px;min-height:47px;}
+.modal-subheading {font:800 13px Manrope,sans-serif;margin:22px 0 7px;}
+.modal-deductions {max-height:180px;overflow:auto;}
+.modal-card-number {letter-spacing:1px;}
+body.modal-open {overflow:hidden;}
+@media(max-width:760px) {
+ .summary-card {position:static;}
+ .quantity {gap:8px;}
+ .quantity button {width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px;}
+ .card-info-trigger {right:9px;top:9px;width:31px;height:31px;}
+ .card-buy {min-width:94px;min-height:32px;right:8px;bottom:8px;padding:6px 10px;font-size:9px;}
+ .modal-dialog {padding:24px 20px;border-radius:20px;}
+}
+@media(min-width:761px) {
+ .cart-layout {grid-template-columns:minmax(0,1.6fr) minmax(290px,.8fr);}
+}
+
+/* Checkout payment provider and card network marks */
+.payment-methods {align-items:center;flex-wrap:wrap;}
+.powered-by {font-size:11px;color:var(--muted);white-space:nowrap;}
+.powered-by strong {color:#111827;font-weight:800;letter-spacing:-.2px;}
+.payment-brands {gap:11px;flex-wrap:wrap;}
+.verve-logo {display:inline-flex;align-items:center;justify-content:center;min-width:45px;height:24px;padding:0 4px;border-radius:4px;color:#174b91;font-family:Arial,sans-serif;font-size:13px;font-weight:900;font-style:italic;letter-spacing:-.7px;position:relative;}
+.verve-logo::before {content:"";position:absolute;left:3px;right:3px;bottom:1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f2a900 0 33%,#e64b3c 33% 66%,#2c9b59 66%);}

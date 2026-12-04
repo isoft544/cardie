@@ -1,26 +1,22 @@
-TENDO FRONT-END UPDATE
-======================
+TENDO REDESIGN — FRONT-END DEMO
 
 Pages
-- index.html: Home store and wallet balance
-- browse.html: Search and filter the store
-- cards.html: Cards successfully purchased from the store
-- activity.html: POS payment requests, confirmation/decline and transaction history
-- profile.html: Profile photo editing, logout and delete-account controls
-- cart.html: Shopping cart and checkout
+- index.html: home and featured prepaid cards
+- browse.html: searchable/filterable card catalogue
+- cards.html: purchased cards, balances, masked card numbers and details modal
+- cart.html: cart quantities, order summary and checkout
+- activity.html: demo POS payment requests and transaction history
+- profile.html: profile photo, logout and demo account deletion
 
-Shared assets
-- styles.css: Shared responsive design
-- app.js: Navigation, cart, demo checkout, cards, wallet and activity behavior
-- products.js: Store product catalogue
+Recent card-shopping improvements
+- Card names now describe spending purposes (Everyday Shopping, Fashion & Lifestyle, Food & Dining, Travel & Getaways, Bills & Subscriptions, Big-Ticket Shopping).
+- Product information buttons open a detail modal before purchase.
+- Adding to cart has a short spinner/check animation and a subtle synthesized confirmation sound (browser audio permission/settings may affect playback).
+- Quantity buttons have larger hit areas and loading feedback.
+- Desktop order summary stays sticky while the cart list scrolls.
+- Checkout displays Visa and Mastercard brand marks; these are visual indicators only and do not process payments.
+- Card details on the Cards page open in a centered modal.
+- Currency formatting uses a Noto Sans glyph fallback and a space after the naira sign for improved legibility.
 
-DEMO BEHAVIOR
-- Add products to cart, then use Continue to checkout to create purchased cards.
-- Each purchased card has a generated demo card number, expiry date, balance and deduction log.
-- Wallet balance is calculated as the sum of the remaining balances on all purchased cards.
-- Activity includes a POS request simulator. Submit a test request, then confirm or decline it. Confirming deducts the amount from the selected card and updates the wallet balance and card deduction log.
-- Profile photo updates are saved in this browser. Delete account clears the demo profile, cart, cards and activity from localStorage.
-- Cart and account demo data persist in the browser using localStorage.
-
-IMPORTANT PRODUCTION INTEGRATION
-This is a static front-end prototype. Generated card numbers, POS requests, checkout, login/logout and account deletion are simulated locally and are NOT real financial operations. Before production, connect secure backend APIs for authentication, card issuance, payments, POS request delivery, transaction records, balances and account deletion. Never use client-side generated card numbers or localStorage as the source of truth for real money.
+IMPORTANT
+This is a static front-end prototype. Cart, purchased cards, balances and activity are stored in browser localStorage. Checkout does not charge a real payment method, issue a real prepaid card, or move money. POS requests are simulated. The Visa/Mastercard marks are illustrative only. A production service needs a secure backend, real payment integration, authentication, card issuing/ledger infrastructure, webhooks, fraud controls and appropriate regulatory approvals/partners.

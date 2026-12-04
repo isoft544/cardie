@@ -1,56 +1,8 @@
 window.TENDO_PRODUCTS = [
-  {
-    "id": 1,
-    "name": "Sage",
-    "value": 5000,
-    "fee": 150,
-    "category": "Starter",
-    "type": "Everyday spending",
-    "image": "https://images.unsplash.com/photo-1601598851547-4302969d0614?w=500&auto=format&fit=crop&q=80"
-  },
-  {
-    "id": 2,
-    "name": "Coast",
-    "value": 10000,
-    "fee": 250,
-    "category": "Popular",
-    "type": "Everyday spending",
-    "image": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700&auto=format&fit=crop&q=80"
-  },
-  {
-    "id": 3,
-    "name": "Sol",
-    "value": 20000,
-    "fee": 400,
-    "category": "Everyday",
-    "type": "Lifestyle spending",
-    "image": "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=700&auto=format&fit=crop&q=80"
-  },
-  {
-    "id": 4,
-    "name": "Terra",
-    "value": 50000,
-    "fee": 750,
-    "category": "Popular",
-    "type": "Flexible spending",
-    "image": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700&auto=format&fit=crop&q=80"
-  },
-  {
-    "id": 5,
-    "name": "Alpine",
-    "value": 100000,
-    "fee": 1200,
-    "category": "Premium",
-    "type": "Premium spending",
-    "image": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=700&auto=format&fit=crop&q=80"
-  },
-  {
-    "id": 6,
-    "name": "Summit",
-    "value": 200000,
-    "fee": 1800,
-    "category": "Premium",
-    "type": "Premium spending",
-    "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&auto=format&fit=crop&q=80"
-  }
+  {id:1,name:"Everyday Shopping",value:5000,fee:150,category:"Shopping",type:"Groceries, household essentials and everyday store purchases",use:"Groceries & essentials",detail:"A handy starter card for supermarket runs, pharmacy items, toiletries and everyday essentials.",image:"https://images.unsplash.com/photo-1601598851547-4302969d0614?w=500&auto=format&fit=crop&q=80"},
+  {id:2,name:"Fashion & Lifestyle",value:10000,fee:250,category:"Lifestyle",type:"Clothing, shoes, beauty and lifestyle shopping",use:"Fashion & lifestyle",detail:"Set aside a little spending power for clothes, shoes, beauty products and lifestyle finds.",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700&auto=format&fit=crop&q=80"},
+  {id:3,name:"Food & Dining",value:20000,fee:400,category:"Dining",type:"Restaurants, cafés, takeaways and food delivery",use:"Food & dining",detail:"A dedicated budget for eating out, ordering takeaways, coffee dates and food delivery.",image:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=700&auto=format&fit=crop&q=80"},
+  {id:4,name:"Travel & Getaways",value:50000,fee:750,category:"Travel",type:"Trips, hotels, transport and travel bookings",use:"Travel & getaways",detail:"Keep your trip budget together for transport, accommodation, bookings and experiences.",image:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700&auto=format&fit=crop&q=80"},
+  {id:5,name:"Bills & Subscriptions",value:100000,fee:1200,category:"Bills",type:"Utilities, airtime, data and recurring subscriptions",use:"Bills & subscriptions",detail:"Plan ahead for utility bills, airtime, data bundles and recurring digital subscriptions.",image:"https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=700&auto=format&fit=crop&q=80"},
+  {id:6,name:"Big-Ticket Shopping",value:200000,fee:1800,category:"Big purchases",type:"Electronics, home upgrades and larger purchases",use:"Big-ticket shopping",detail:"A higher-value spending pot for electronics, home upgrades and other planned purchases.",image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&auto=format&fit=crop&q=80"}
 ];
