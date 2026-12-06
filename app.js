@@ -16,7 +16,102 @@ function buttonFeedback(button,doneText="Added"){if(!button||button.dataset.busy
 function addToCart(id,button){const p=PRODUCTS.find(x=>x.id===Number(id));if(!p)return;if(button?.dataset.busy==="1")return;const cart=getCart(),row=cart.find(x=>x.id===p.id);if(row)row.qty++;else cart.push({...p,qty:1});write("tendoCart",cart);updateBadges();buttonFeedback(button);playCartSound();toast(`${p.name} added to your cart`);}
 function changeQty(id,delta,button){if(button?.dataset.busy==="1")return;buttonFeedback(button);setTimeout(()=>{let cart=getCart(),row=cart.find(x=>x.id===Number(id));if(row){row.qty+=delta;if(row.qty<=0)cart=cart.filter(x=>x.id!==Number(id));}write("tendoCart",cart);renderCart();updateBadges();},430);}
 function removeItem(id){write("tendoCart",getCart().filter(x=>x.id!==Number(id)));renderCart();updateBadges();}
-function renderProducts(){const target=document.getElementById("products");if(!target)return;const query=(document.getElementById("searchInput")?.value||"").toLowerCase();const active=document.querySelector(".filter.active")?.dataset.category||"All";const list=PRODUCTS.filter(p=>(active==="All"||p.category===active)&&(p.name.toLowerCase().includes(query)||p.type.toLowerCase().includes(query)||p.use.toLowerCase().includes(query)));target.innerHTML=list.length?list.map(p=>`<article class="product"><div class="card-art"><img src="${p.image}" alt="${esc(p.name)} card artwork" loading="lazy"><div class="amoeba"></div><div class="art-brand">tendo.</div><div class="art-value">${money(p.value)}</div><button class="card-info-trigger" aria-label="View ${esc(p.name)} details" onclick="openProductInfo(${p.id})"><i data-lucide="info"></i></button><button class="card-buy" onclick="addToCart(${p.id},this)">ADD TO CART</button></div><div class="product-info"><div class="product-top"><h3 class="product-name">${esc(p.name)}</h3><span class="product-price">${money(p.value)}</span></div><p class="product-type">${esc(p.use)}</p></div></article>`).join(""):`<div class="empty-state"><p>No cards found. Try another search.</p></div>`;icons();}
+function renderProducts() {
+  const target = document.getElementById("products");
+  if (!target) return;
+
+  const query = (document.getElementById("searchInput")?.value || "").toLowerCase();
+  const activeCategory = document.querySelector(".filter.active")?.dataset.category || "All";
+  const isHomeLayout = target.dataset.layout === "home";
+
+  const filteredProducts = PRODUCTS.filter(product => {
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    const searchableContent = [
+      product.name,
+      product.type,
+      product.use,
+      product.detail
+    ].join(" ").toLowerCase();
+
+    return matchesCategory && searchableContent.includes(query);
+  });
+
+  if (!filteredProducts.length) {
+    target.innerHTML = `
+      <div class="empty-state">
+        <p>No cards found. Try another search.</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (isHomeLayout) {
+    target.innerHTML = filteredProducts.map(product => `
+      <article class="home-product-card">
+        <div class="home-product-image">
+          <img
+            src="${product.image}"
+            alt="${esc(product.name)}"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="home-product-body">
+          <h3 class="home-product-name">${esc(product.name)}</h3>
+
+          <div class="home-price-tag" aria-label="Card value ${money(product.value)}">
+            <span>Card value</span>
+            <strong>${money(product.value)}</strong>
+          </div>
+
+          <p class="home-product-detail">${esc(product.detail)}</p>
+
+          <button
+            class="home-add-button"
+            type="button"
+            onclick="addToCart(${product.id}, this)"
+          >
+            Add to cart
+          </button>
+        </div>
+      </article>
+    `).join("");
+  } else {
+    target.innerHTML = filteredProducts.map(product => `
+      <article class="product">
+        <div class="card-art">
+          <img
+            src="${product.image}"
+            alt="${esc(product.name)} card artwork"
+            loading="lazy"
+          >
+          <div class="amoeba"></div>
+          <div class="art-brand">tendo.</div>
+          <div class="art-value">${money(product.value)}</div>
+          <button
+            class="card-info-trigger"
+            aria-label="View ${esc(product.name)} details"
+            onclick="openProductInfo(${product.id})"
+          >
+            <i data-lucide="info"></i>
+          </button>
+          <button class="card-buy" onclick="addToCart(${product.id}, this)">
+            ADD TO CART
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <h3 class="product-name">${esc(product.name)}</h3>
+            <span class="product-price">${money(product.value)}</span>
+          </div>
+          <p class="product-type">${esc(product.use)}</p>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  icons();
+}
 function renderCart(){const target=document.getElementById("cartList");if(!target)return;const cart=getCart(),subtotal=cart.reduce((s,x)=>s+x.value*x.qty,0),fees=cart.reduce((s,x)=>s+x.fee*x.qty,0),count=countCart(cart);target.innerHTML=cart.length?cart.map(x=>`<article class="cart-line"><img src="${x.image}" alt="${esc(x.name)}"><div><h3>${esc(x.name)}</h3><p>${money(x.value)} each · ${money(x.fee)} service fee</p><div class="quantity"><button aria-label="Decrease ${esc(x.name)} quantity" onclick="changeQty(${x.id},-1,this)"><i data-lucide="minus"></i></button><strong>${x.qty}</strong><button aria-label="Increase ${esc(x.name)} quantity" onclick="changeQty(${x.id},1,this)"><i data-lucide="plus"></i></button></div><button class="remove-link" onclick="removeItem(${x.id})">Remove</button></div><div class="line-total">${money((x.value+x.fee)*x.qty)}</div></article>`).join(""):`<div class="empty-cart"><i data-lucide="shopping-bag"></i><h3>Your cart is empty</h3><p>Choose a card from the store and it will appear here.</p><a class="primary-button" href="index.html">Explore the store</a></div>`;const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=money(val);};set("cartSubtotal",subtotal);set("cartFees",fees);set("cartTotal",subtotal+fees);const countEl=document.getElementById("cartItemCount");if(countEl)countEl.textContent=`${count} item${count===1?"":"s"}`;icons();updateBadges();}
 function makeCard(p){const n=String(Math.floor(1000+Math.random()*9000))+String(Math.floor(1000+Math.random()*9000))+String(Math.floor(1000+Math.random()*9000))+String(Math.floor(1000+Math.random()*9000));const now=new Date(),exp=new Date(now.getFullYear()+3,now.getMonth());return{id:`tc_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,productId:p.id,name:p.name,value:p.value,originalBalance:p.value,balance:p.value,fee:p.fee,image:p.image,number:n,expiry:`${String(exp.getMonth()+1).padStart(2,"0")}/${String(exp.getFullYear()).slice(-2)}`,createdAt:new Date().toISOString(),transactions:[]};}
 function checkout(){const cart=getCart();if(!cart.length){toast("Your cart is empty");return;}if(!confirm(`Confirm purchase of ${countCart(cart)} card(s) for ${money(cart.reduce((s,x)=>s+(x.value+x.fee)*x.qty,0))}?`))return;const cards=getCards(),activity=getActivity();cart.forEach(item=>{for(let i=0;i<item.qty;i++){const card=makeCard(item);cards.push(card);activity.unshift({id:`act_${Date.now()}_${Math.random()}`,type:"purchase",title:`${card.name} card purchased`,description:`Card ending ${card.number.slice(-4)}`,amount:card.value+card.fee,status:"success",createdAt:new Date().toISOString(),cardId:card.id});}});write("tendoOwnedCards",cards);saveActivity(activity);write("tendoCart",[]);updateBadges();toast("Purchase complete. Your new card is ready.");setTimeout(()=>location.href="cards.html",700);}
@@ -36,4 +131,4 @@ function renderProfile(){const img=document.getElementById("profilePhoto"),input
 function setupWalletToggle(){const btn=document.getElementById("walletToggle"),amount=document.getElementById("walletAmount");if(!btn||!amount)return;let hidden=false;const render=()=>{amount.textContent=hidden?"••••••••":money(walletBalance());btn.innerHTML=`<i data-lucide="${hidden?"eye-off":"eye"}"></i>`;btn.setAttribute("aria-label",hidden?"Show wallet balance":"Hide wallet balance");icons();};btn.addEventListener("click",()=>{hidden=!hidden;render();});render();}
 function updateWelcomeGreeting(){const heading=document.getElementById("welcomeGreeting");if(!heading)return;const hour=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",hourCycle:"h23"}).format(new Date()));const greeting=hour>=5&&hour<12?"Good morning":hour>=12&&hour<17?"Good afternoon":"Good evening";heading.innerHTML=`${greeting}, Alex<span>.</span>`;}
 function icons(){if(window.lucide)window.lucide.createIcons();}
-document.addEventListener("DOMContentLoaded",()=>{const loader=document.querySelector(".page-preloader");if(loader)setTimeout(()=>loader.classList.add("done"),550);updateBadges();const menu=document.getElementById("menuToggle"),panel=document.getElementById("menuPanel");menu?.addEventListener("click",()=>{const open=panel.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});document.addEventListener("click",e=>{if(panel&&!e.target.closest(".menu-wrap"))panel.classList.remove("open");});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTendoModal();});document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();}));document.getElementById("searchInput")?.addEventListener("input",renderProducts);if(document.getElementById("products"))renderProducts();if(document.getElementById("cartList"))renderCart();document.getElementById("checkout")?.addEventListener("click",checkout);if(document.getElementById("ownedCards"))renderOwnedCards();if(document.getElementById("pendingRequests")){renderActivity();setupPosForm();}renderProfile();setupWalletToggle();updateWelcomeGreeting();icons();});
+document.addEventListener("DOMContentLoaded",()=>{const loader=document.querySelector(".page-preloader");if(loader)setTimeout(()=>loader.classList.add("done"),550);updateBadges();const menu=document.getElementById("menuToggle"),panel=document.getElementById("menuPanel");menu?.addEventListener("click",()=>{const open=panel.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});document.addEventListener("click",e=>{if(panel&&!e.target.closest(".menu-wrap"))panel.classList.remove("open");});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTendoModal();});document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();}));document.getElementById("searchInput")?.addEventListener("input",renderProducts);if(document.getElementById("products"))renderProducts();if(document.getElementById("cartList"))renderCart();document.getElementById("checkout")?.addEventListener("click",checkout);if(document.getElementById("ownedCards"))renderOwnedCards();if(document.getElementById("activityHistory"))renderActivity();if(document.getElementById("posCard"))setupPosForm();renderProfile();setupWalletToggle();updateWelcomeGreeting();icons();});
