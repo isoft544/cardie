@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Tendo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-visual">
+      <div class="auth-visual-inner">
+        <a class="auth-brand" href="index.html">
+          <img src="assets/logo.svg" alt="Tendo">
+          <span>tendo<span class="brand-dot">.</span></span>
+        </a>
+        <div class="auth-headline">
+          <h1>Welcome back to simpler spending.</h1>
+          <p>Sign in to manage your prepaid cards, wallet, and payments in one place.</p>
+        </div>
+        <div class="auth-points">
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="shield-check"></i></div>
+            <span>Bank-grade protection on every session</span>
+          </div>
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="zap"></i></div>
+            <span>Instant access to your cards and balance</span>
+          </div>
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="credit-card"></i></div>
+            <span>One account for every spend category</span>
+          </div>
+        </div>
+      </div>
+      <p style="position:relative;z-index:1;font-size:11px;color:#8a8e84;margin:0">
+        © 2026 Tendo. Demo front-end only.
+      </p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <p class="auth-sub">Enter your details to continue to your wallet.</p>
+
+        <div class="auth-error" id="authError" role="alert"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <label>
+            Email address
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            >
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+              minlength="6"
+            >
+          </label>
+
+          <div class="auth-row">
+            <label class="auth-checkbox">
+              <input type="checkbox" id="remember" name="remember">
+              Remember me
+            </label>
+            <a href="#" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="auth-submit" id="loginSubmit">
+            Sign in
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="auth-alt" id="demoLogin">
+          <i data-lucide="sparkles"></i>
+          Continue with demo account
+        </button>
+
+        <p class="auth-footer">
+          New to Tendo?
+          <a href="signup.html">Create an account</a>
+        </p>
+
+        <p class="auth-legal">
+          By continuing you agree to our
+          <a href="terms.html">Terms</a> and
+          <a href="privacy.html">Privacy Policy</a>.
+          This is a front-end demo — no real accounts are created.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons();
+
+      const form = document.getElementById("loginForm");
+      const errorEl = document.getElementById("authError");
+      const submitBtn = document.getElementById("loginSubmit");
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.add("show");
+      }
+
+      function clearError() {
+        errorEl.textContent = "";
+        errorEl.classList.remove("show");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearError();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const remember = document.getElementById("remember").checked;
+
+        if (!email || !email.includes("@")) {
+          showError("Enter a valid email address.");
+          return;
+        }
+        if (!password || password.length < 6) {
+          showError("Password must be at least 6 characters.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Signing in…";
+
+        // Demo auth — replace with real API later
+        setTimeout(() => {
+          const session = {
+            email,
+            name: email.split("@")[0].replace(/[._]/g, " ") || "Alex",
+            signedInAt: new Date().toISOString(),
+            demo: true
+          };
+          localStorage.setItem("tendoSession", JSON.stringify(session));
+          if (remember) {
+            localStorage.setItem("tendoRemember", "1");
+          } else {
+            localStorage.removeItem("tendoRemember");
+          }
+          sessionStorage.removeItem("tendoLoggedOut");
+          window.location.href = "index.html";
+        }, 700);
+      });
+
+      document.getElementById("demoLogin").addEventListener("click", () => {
+        const session = {
+          email: "alex.morgan@example.com",
+          name: "Alex Morgan",
+          signedInAt: new Date().toISOString(),
+          demo: true
+        };
+        localStorage.setItem("tendoSession", JSON.stringify(session));
+        sessionStorage.removeItem("tendoLoggedOut");
+        window.location.href = "index.html";
+      });
+
+      document.getElementById("forgotLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        const toast = document.getElementById("toast");
+        if (toast) {
+          toast.textContent = "Password reset will connect to your auth provider.";
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2400);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

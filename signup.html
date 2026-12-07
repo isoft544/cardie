@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — Tendo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-visual">
+      <div class="auth-visual-inner">
+        <a class="auth-brand" href="index.html">
+          <img src="assets/logo.svg" alt="Tendo">
+          <span>tendo<span class="brand-dot">.</span></span>
+        </a>
+        <div class="auth-headline">
+          <h1>Give every spend its own card.</h1>
+          <p>Create a free account to shop prepaid cards, track balances, and pay with confidence.</p>
+        </div>
+        <div class="auth-points">
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="wallet"></i></div>
+            <span>Wallet and cards in one clean view</span>
+          </div>
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="lock"></i></div>
+            <span>You control every payment confirmation</span>
+          </div>
+          <div class="auth-point">
+            <div class="auth-point-icon"><i data-lucide="heart-handshake"></i></div>
+            <span>Built for everyday Nigerian spending</span>
+          </div>
+        </div>
+      </div>
+      <p style="position:relative;z-index:1;font-size:11px;color:#8a8e84;margin:0">
+        © 2026 Tendo. Demo front-end only.
+      </p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="auth-sub">A few details and you are ready to explore cards.</p>
+
+        <div class="auth-error" id="authError" role="alert"></div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <label>
+            Full name
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              autocomplete="name"
+              placeholder="Alex Morgan"
+              required
+            >
+          </label>
+
+          <label>
+            Email address
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            >
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="new-password"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+            >
+          </label>
+
+          <label>
+            Confirm password
+            <input
+              type="password"
+              id="confirm"
+              name="confirm"
+              autocomplete="new-password"
+              placeholder="Repeat your password"
+              required
+              minlength="8"
+            >
+          </label>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            I agree to the Terms of Service and Privacy Policy
+          </label>
+
+          <button type="submit" class="auth-submit" id="signupSubmit">
+            Create account
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="auth-alt" id="demoSignup">
+          <i data-lucide="sparkles"></i>
+          Continue with demo account
+        </button>
+
+        <p class="auth-footer">
+          Already have an account?
+          <a href="login.html">Sign in</a>
+        </p>
+
+        <p class="auth-legal">
+          This is a front-end demo. No real account is created and nothing is sent to a server.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons();
+
+      const form = document.getElementById("signupForm");
+      const errorEl = document.getElementById("authError");
+      const submitBtn = document.getElementById("signupSubmit");
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.add("show");
+      }
+
+      function clearError() {
+        errorEl.textContent = "";
+        errorEl.classList.remove("show");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearError();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm").value;
+        const terms = document.getElementById("terms").checked;
+
+        if (!fullName || fullName.length < 2) {
+          showError("Enter your full name.");
+          return;
+        }
+        if (!email || !email.includes("@")) {
+          showError("Enter a valid email address.");
+          return;
+        }
+        if (!password || password.length < 8) {
+          showError("Password must be at least 8 characters.");
+          return;
+        }
+        if (password !== confirm) {
+          showError("Passwords do not match.");
+          return;
+        }
+        if (!terms) {
+          showError("Please accept the Terms to continue.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating account…";
+
+        setTimeout(() => {
+          const session = {
+            email,
+            name: fullName,
+            signedInAt: new Date().toISOString(),
+            demo: true
+          };
+          localStorage.setItem("tendoSession", JSON.stringify(session));
+          sessionStorage.removeItem("tendoLoggedOut");
+          window.location.href = "index.html";
+        }, 800);
+      });
+
+      document.getElementById("demoSignup").addEventListener("click", () => {
+        const session = {
+          email: "alex.morgan@example.com",
+          name: "Alex Morgan",
+          signedInAt: new Date().toISOString(),
+          demo: true
+        };
+        localStorage.setItem("tendoSession", JSON.stringify(session));
+        sessionStorage.removeItem("tendoLoggedOut");
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>

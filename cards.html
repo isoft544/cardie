@@ -1,12 +1,180 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cards — Tendo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script src="https://unpkg.com/lucide@latest"></script><link rel="stylesheet" href="styles.css"></head><body><div class="page-preloader" aria-label="Loading"><div class="preloader-mark"><span></span><span></span></div></div>
-<header class="topbar">
- <div class="top-left"><div class="menu-wrap">
-  <button class="icon-button desktop-menu-button" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
-  <a class="mobile-profile-link" href="profile.html" aria-label="Open profile"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces" alt="Your profile"></a>
-  <nav class="menu-panel" id="menuPanel" aria-label="Desktop navigation"><a href="index.html" class=""><i data-lucide="house"></i><span>Home</span></a><a href="browse.html" class=""><i data-lucide="search"></i><span>Search</span></a><a href="cards.html" class="current"><i data-lucide="credit-card"></i><span>Cards</span></a><a href="activity.html" class=""><i data-lucide="receipt-text"></i><span>Activity</span></a><a href="profile.html" class=""><i data-lucide="user-round"></i><span>Profile</span></a></nav>
- </div></div>
- <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="credit-card"></i></span><span>tendo<span class="brand-dot">.</span></span></a>
- <div class="top-right"><a class="icon-button" href="cart.html" aria-label="Open cart"><i data-lucide="shopping-bag"></i><span class="bag-count" data-cart-count>0</span></a></div>
-</header>
-<nav class="bottom-nav" aria-label="Main navigation"><a class="nav-item " href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="nav-item " href="browse.html"><i data-lucide="search"></i><span>Search</span></a><a class="nav-item active" href="cards.html"><i data-lucide="credit-card"></i><span>Cards</span></a><a class="nav-item " href="activity.html"><i data-lucide="receipt-text"></i><span>Activity</span></a><a class="nav-item " href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a></nav>
-<div class="toast" id="toast"></div><main class="page"><div class="page-title"><h1>Your cards</h1><p>Cards purchased from the Tendo store, with balances and payment history.</p></div><section class="cards-overview"><div><span>Total wallet balance</span><strong id="cardsWalletTotal">₦0.00</strong></div><div class="cards-overview-count" id="ownedCardCount">0 active cards</div></section><div class="owned-cards-grid" id="ownedCards"></div></main><footer class="site-footer"><div class="footer-line"></div><div class="footer-content"><div class="footer-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div><p>© 2026 Tendo. All rights reserved.</p></div></footer><script src="products.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Cards — Tendo
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div aria-label="Loading" class="page-preloader">
+   <div class="preloader-mark">
+    <span>
+    </span>
+    <span>
+    </span>
+   </div>
+  </div>
+  <header class="topbar">
+   <div class="top-left">
+    <div class="menu-wrap">
+     <button aria-expanded="false" aria-label="Open navigation menu" class="icon-button desktop-menu-button" id="menuToggle">
+      <i data-lucide="menu">
+      </i>
+     </button>
+     <a aria-label="Open profile" class="mobile-profile-link" href="profile.html">
+      <img alt="Your profile" class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&amp;h=120&amp;fit=crop&amp;crop=faces"/>
+     </a>
+     <nav aria-label="Desktop navigation" class="menu-panel" id="menuPanel">
+      <a class="" href="index.html">
+       <i data-lucide="house">
+       </i>
+       <span>
+        Home
+       </span>
+      </a>
+      <a class="" href="browse.html">
+       <i data-lucide="search">
+       </i>
+       <span>
+        Search
+       </span>
+      </a>
+      <a class="current" href="cards.html">
+       <i data-lucide="credit-card">
+       </i>
+       <span>
+        Cards
+       </span>
+      </a>
+      <a class="" href="activity.html">
+       <i data-lucide="receipt-text">
+       </i>
+       <span>
+        Activity
+       </span>
+      </a>
+      <a class="" href="profile.html">
+       <i data-lucide="user-round">
+       </i>
+       <span>
+        Profile
+       </span>
+      </a>
+     </nav>
+    </div>
+   </div>
+   <a class="brand" href="index.html">
+    <img alt="Tendo" class="brand-logo" src="assets/logo.svg"/>
+    <span>
+     tendo
+     <span class="brand-dot">
+      .
+     </span>
+    </span>
+   </a>
+   <div class="top-right">
+    <a aria-label="Open cart" class="icon-button" href="cart.html">
+     <i data-lucide="shopping-bag">
+     </i>
+     <span class="bag-count" data-cart-count="">
+      0
+     </span>
+    </a>
+   </div>
+  </header>
+  <nav aria-label="Main navigation" class="bottom-nav">
+   <a class="nav-item" href="index.html">
+    <i data-lucide="house">
+    </i>
+    <span>
+     Home
+    </span>
+   </a>
+   <a class="nav-item" href="browse.html">
+    <i data-lucide="search">
+    </i>
+    <span>
+     Search
+    </span>
+   </a>
+   <a class="nav-item active" href="cards.html">
+    <i data-lucide="credit-card">
+    </i>
+    <span>
+     Cards
+    </span>
+   </a>
+   <a class="nav-item" href="activity.html">
+    <i data-lucide="receipt-text">
+    </i>
+    <span>
+     Activity
+    </span>
+   </a>
+   <a class="nav-item" href="profile.html">
+    <i data-lucide="user-round">
+    </i>
+    <span>
+     Profile
+    </span>
+   </a>
+  </nav>
+  <div class="toast" id="toast">
+  </div>
+  <main class="page">
+   <div class="page-title">
+    <h1>
+     Your cards
+    </h1>
+    <p>
+     Cards purchased from the Tendo store, with balances and payment history.
+    </p>
+   </div>
+   <section class="cards-overview">
+    <div>
+     <span>
+      Total wallet balance
+     </span>
+     <strong id="cardsWalletTotal">
+      ₦0.00
+     </strong>
+    </div>
+    <div class="cards-overview-count" id="ownedCardCount">
+     0 active cards
+    </div>
+   </section>
+   <div class="owned-cards-grid" id="ownedCards">
+   </div>
+  </main>
+  <footer class="site-footer">
+   <div class="footer-line">
+   </div>
+   <div class="footer-content">
+    <div class="footer-links">
+     <a href="terms.html">
+      Terms of Service
+     </a>
+     <a href="privacy.html">
+      Privacy Policy
+     </a>
+    </div>
+    <p>
+     © 2026 Tendo. All rights reserved.
+    </p>
+   </div>
+  </footer>
+  <script src="products.js">
+  </script>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
